@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
@@ -22,9 +23,9 @@ export const metadata: Metadata = {
     type: "profile",
     images: [
       {
-        url: "/piyroware-logo-optimized.png",
-        width: 512,
-        height: 512,
+        url: "https://www.piyroware.com/staff/Mohammed%20Afhaan%20N.png",
+        width: 1087,
+        height: 1447,
         alt: "Mr. Mohammed Afhaan N, Director of PIYROWARE",
       },
     ],
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     title: "Mr. Mohammed Afhaan N — Director | PIYROWARE",
     description:
       "Official profile of Mr. Mohammed Afhaan N, Director of PIYROWARE.",
-    images: ["/piyroware-logo-optimized.png"],
+    images: ["https://www.piyroware.com/staff/Mohammed%20Afhaan%20N.png"],
   },
 };
 
@@ -44,6 +45,7 @@ const personJsonLd = {
   "@id": "https://www.piyroware.com/team/mohammed-afhaan-n#person",
   "name": "Mr. Mohammed Afhaan N",
   "jobTitle": "Director",
+  "image": "https://www.piyroware.com/staff/Mohammed%20Afhaan%20N.png",
   "worksFor": {
     "@type": "Organization",
     "@id": "https://www.piyroware.com/#organization",
@@ -69,7 +71,7 @@ export default function MohammedAfhaanProfilePage() {
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumbs Navigation */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-8">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400 mb-8">
             <Link href="/" className="hover:text-blue-400 transition-colors flex items-center gap-1">
               <Home className="w-3.5 h-3.5" />
               <span>PIYROWARE Home</span>
@@ -82,7 +84,7 @@ export default function MohammedAfhaanProfilePage() {
             <span className="text-slate-200">Mr. Mohammed Afhaan N</span>
           </nav>
 
-          <div className="relative p-8 sm:p-12 rounded-3xl bg-[#090E1B]/90 border border-white/[0.08] shadow-2xl overflow-hidden">
+          <div className="relative p-6 sm:p-12 rounded-3xl bg-[#090E1B]/90 border border-white/[0.08] shadow-2xl overflow-hidden">
             <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-blue-400/50 to-transparent" />
             <div
               className="absolute top-0 right-0 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"
@@ -90,11 +92,17 @@ export default function MohammedAfhaanProfilePage() {
             />
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 pb-8 border-b border-white/[0.08]">
-              {/* Monogram Box / Photograph Area */}
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-indigo-600/25 to-blue-600/25 border border-blue-400/40 flex items-center justify-center text-blue-300 shadow-xl shadow-blue-600/10 shrink-0">
-                <span className="text-2xl sm:text-3xl font-extrabold font-mono text-white tracking-wider">
-                  MN
-                </span>
+              {/* Professional Profile Photograph (Priority loaded for SEO) */}
+              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border-2 border-blue-500/40 shadow-xl shadow-blue-600/20 bg-slate-900 shrink-0">
+                <Image
+                  src="/staff/Mohammed Afhaan N.png"
+                  alt="Mr. Mohammed Afhaan N, Director of PIYROWARE"
+                  fill
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="112px"
+                  className="object-cover object-[50%_20%]"
+                />
               </div>
 
               <div>

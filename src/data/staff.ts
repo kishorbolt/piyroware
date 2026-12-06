@@ -6,6 +6,7 @@ export interface StaffMember {
   designation?: string;
   image?: string;
   imageAlt?: string;
+  imagePosition?: string;
   bio?: string;
   skills?: string[];
   linkedin?: string;
@@ -37,7 +38,9 @@ export const STAFF_MEMBERS: StaffMember[] = [
     roleTitle: "DIRECTOR",
     role: "Director, PIYROWARE.",
     designation: "Director, PIYROWARE.",
+    image: "/staff/Mohammed Afhaan N.png",
     imageAlt: "Mr. Mohammed Afhaan N, Director of PIYROWARE",
+    imagePosition: "50% 25%",
     profileUrl: "/team/mohammed-afhaan-n",
   },
   {

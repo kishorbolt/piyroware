@@ -98,7 +98,6 @@ export default function KishorProfilePage() {
                   src="/staff/kishor-g.webp"
                   alt="Mr. Kishor G, CEO and Founder of PIYROWARE"
                   fill
-                  priority
                   loading="eager"
                   fetchPriority="high"
                   sizes="112px"

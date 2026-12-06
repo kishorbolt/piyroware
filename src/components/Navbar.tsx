@@ -33,6 +33,16 @@ export default function Navbar() {
   const isHome = pathname === "/";
 
   useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  useEffect(() => {
     if (!isHome) return;
 
     const handleScroll = () => {
@@ -116,19 +126,19 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-[60] transition-all duration-300 ${
           scrolled || !isHome
             ? "bg-[#06080F]/90 backdrop-blur-xl border-b border-white/[0.08] py-3.5 shadow-2xl shadow-black/50"
             : "bg-transparent py-5 border-b border-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center justify-between gap-3">
             {/* Perfectly Circular Logo & Brand */}
             <Link
               href={isHome ? "#hero" : "/"}
               onClick={handleLogoClick}
-              className="flex items-center gap-2.5 sm:gap-3.5 group cursor-pointer min-w-0"
+              className="flex items-center gap-2.5 sm:gap-3.5 group cursor-pointer min-w-0 flex-1 lg:flex-initial"
             >
               <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-white border border-white/20 shadow-md shadow-blue-500/10 p-1 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:border-blue-400/50 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.35)] shrink-0">
                 <Image
@@ -200,15 +210,22 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Hamburger Toggle */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              type="button"
-              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-lg bg-slate-900/80 border border-white/10 text-slate-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 shrink-0"
-              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+            <div className="flex items-center lg:hidden shrink-0 relative z-20">
+              <button
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                type="button"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-slate-900/95 border border-white/25 text-white hover:bg-slate-800 hover:border-blue-400/60 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-lg shadow-black/50 transition-colors cursor-pointer"
+                aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation-menu"
+              >
+                {mobileMenuOpen ? (
+                  <X className="w-6 h-6 text-white" strokeWidth={2.25} aria-hidden="true" />
+                ) : (
+                  <Menu className="w-6 h-6 text-white" strokeWidth={2.25} aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -217,11 +234,16 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
+            id="mobile-navigation-menu"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-[65px] z-40 bg-[#06080F]/95 backdrop-blur-2xl border-b border-white/10 px-6 py-6 lg:hidden shadow-2xl max-h-[calc(100vh-65px)] overflow-y-auto"
+            className={`fixed inset-x-0 z-[55] bg-[#06080F]/95 backdrop-blur-2xl border-b border-white/10 px-4 sm:px-6 py-6 lg:hidden shadow-2xl overflow-y-auto ${
+              scrolled || !isHome
+                ? "top-[73px] max-h-[calc(100vh-73px)]"
+                : "top-[84px] max-h-[calc(100vh-84px)]"
+            }`}
           >
             <div className="flex flex-col space-y-3">
               {NAV_ITEMS.map((item) => {

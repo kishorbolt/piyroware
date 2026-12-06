@@ -12,9 +12,16 @@ import { Mail, Globe, ShieldCheck, ArrowUpRight } from "lucide-react";
 interface StaffCardProps {
   member: StaffMember;
   index?: number;
+  eager?: boolean;
+  primaryLcp?: boolean;
 }
 
-export default function StaffCard({ member, index = 0 }: StaffCardProps) {
+export default function StaffCard({
+  member,
+  index = 0,
+  eager = false,
+  primaryLcp = false,
+}: StaffCardProps) {
   const hasSocials = Boolean(
     member.linkedin ||
       member.github ||
@@ -82,11 +89,11 @@ export default function StaffCard({ member, index = 0 }: StaffCardProps) {
                   : member.name || "Executive profile photo")
               }
               fill
-              priority={index === 0}
-              loading={index === 0 ? "eager" : undefined}
-              fetchPriority={index === 0 ? "high" : undefined}
+              loading={eager ? "eager" : "lazy"}
+              fetchPriority={primaryLcp ? "high" : undefined}
               sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
               className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">

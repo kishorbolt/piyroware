@@ -142,6 +142,7 @@ const jsonLd = {
           "name": "Mr. Mohammed Afhaan N",
           "jobTitle": "Director",
           "url": "https://www.piyroware.com/team/mohammed-afhaan-n",
+          "image": "https://www.piyroware.com/staff/Mohammed%20Afhaan%20N.png",
         },
         {
           "@type": "Person",
