@@ -143,6 +143,14 @@ const jsonLd = {
           "jobTitle": "Director",
           "url": "https://www.piyroware.com/team/mohammed-afhaan-n",
         },
+        {
+          "@type": "Person",
+          "@id": "https://www.piyroware.com/team#madhujith-r",
+          "name": "Mr. Madhujith R",
+          "jobTitle": "Associate Director",
+          "url": "https://www.piyroware.com/team",
+          "image": "https://www.piyroware.com/staff/madhujith%20r.png",
+        },
       ],
       "contactPoint": [
         {

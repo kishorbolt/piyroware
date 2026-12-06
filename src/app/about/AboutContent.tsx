@@ -414,7 +414,7 @@ export default function AboutContent() {
               </p>
             </div>
 
-            <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 xl:gap-8 items-stretch">
               {STAFF_MEMBERS.map((member, idx) => (
                 <StaffCard key={member.id} member={member} index={idx} />
               ))}

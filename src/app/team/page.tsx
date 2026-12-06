@@ -11,14 +11,14 @@ import { Users2, ArrowUpRight, Mail, ShieldCheck } from "lucide-react";
 export const metadata: Metadata = {
   title: "Leadership & Management | PIYROWARE — Software & Artificial Intelligence",
   description:
-    "Meet the executive leadership of PIYROWARE: Mr. Kishor G (Chief Executive Officer & Founder) and Mr. Mohammed Afhaan N (Director). Driving software engineering and AI innovation.",
+    "Meet the executive leadership of PIYROWARE: Mr. Kishor G (Chief Executive Officer & Founder), Mr. Mohammed Afhaan N (Director), and Mr. Madhujith R (Associate Director). Driving software engineering and AI innovation.",
   alternates: {
     canonical: "/team",
   },
   openGraph: {
     title: "Leadership & Management | PIYROWARE — Software & Artificial Intelligence",
     description:
-      "Meet the executive leadership of PIYROWARE: Mr. Kishor G (Chief Executive Officer & Founder) and Mr. Mohammed Afhaan N (Director). Driving software engineering and AI innovation.",
+      "Meet the executive leadership of PIYROWARE: Mr. Kishor G (Chief Executive Officer & Founder), Mr. Mohammed Afhaan N (Director), and Mr. Madhujith R (Associate Director). Driving software engineering and AI innovation.",
     url: "https://www.piyroware.com/team",
     siteName: "PIYROWARE",
     type: "website",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Leadership & Management | PIYROWARE — Software & Artificial Intelligence",
     description:
-      "Meet the executive leadership of PIYROWARE: Mr. Kishor G (Chief Executive Officer & Founder) and Mr. Mohammed Afhaan N (Director).",
+      "Meet the executive leadership of PIYROWARE: Mr. Kishor G (Chief Executive Officer & Founder), Mr. Mohammed Afhaan N (Director), and Mr. Madhujith R (Associate Director).",
   },
 };
 
@@ -47,33 +47,33 @@ export default function TeamPage() {
       <CustomCursor />
       <Navbar />
 
-      <main className="flex-1 relative z-10">
+      <main className="flex-1 relative z-10 overflow-x-clip">
         {/* Ambient Radial Lights */}
         <div
-          className="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-blue-600/5 rounded-full blur-[150px] pointer-events-none"
+          className="absolute top-20 left-1/2 -translate-x-1/2 w-[320px] sm:w-[540px] lg:w-[700px] h-[300px] sm:h-[400px] bg-blue-600/5 rounded-full blur-[120px] sm:blur-[150px] pointer-events-none"
           aria-hidden="true"
         />
         <div
-          className="absolute top-[500px] right-10 w-[500px] h-[350px] bg-violet-600/5 rounded-full blur-[140px] pointer-events-none"
+          className="absolute top-[500px] right-0 sm:right-10 w-[280px] sm:w-[420px] lg:w-[500px] h-[280px] sm:h-[350px] bg-violet-600/5 rounded-full blur-[110px] sm:blur-[140px] pointer-events-none"
           aria-hidden="true"
         />
 
         {/* Hero Section */}
-        <section className="pt-32 pb-14 sm:pt-40 sm:pb-20 relative">
+        <section className="pt-28 pb-10 sm:pt-36 sm:pb-14 lg:pt-40 lg:pb-16 relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
               <div className="flex items-center gap-2 mb-3">
-                <span className="w-6 h-[2px] bg-blue-500" />
-                <span className="text-xs uppercase tracking-widest text-blue-400 font-semibold font-mono">
+                <span className="w-6 h-[2px] bg-blue-500 shrink-0" />
+                <span className="text-[11px] sm:text-xs uppercase tracking-widest text-blue-400 font-semibold font-mono">
                   Leadership & Management
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
                 Our Leadership & Team
               </h1>
 
-              <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              <p className="mt-3.5 sm:mt-4 text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-2xl">
                 Meet the executive leadership of PIYROWARE — directing software engineering,
                 artificial intelligence innovation, and digital technology solutions with purpose.
               </p>
@@ -82,10 +82,10 @@ export default function TeamPage() {
         </section>
 
         {/* Executive Directory Section */}
-        <section className="pb-24 sm:pb-32 relative">
+        <section className="pb-16 sm:pb-24 lg:pb-32 relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {hasStaff ? (
-              <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 xl:gap-8 items-stretch">
                 {STAFF_MEMBERS.map((member, idx) => (
                   <StaffCard key={member.id} member={member} index={idx} />
                 ))}

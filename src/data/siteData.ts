@@ -161,3 +161,89 @@ export const WHY_PRINCIPLES: PrincipleItem[] = [
     description: "Interfaces designed for clarity and usability.",
   },
 ];
+
+export interface InternshipDomain {
+  number: string;
+  id: string;
+  title: string;
+  description: string;
+  badge: string;
+}
+
+export const INTERNSHIP_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSewEsdSQYY5BUsP7OVkX5xQntOtmsdbprJvG4GDIM1z9Y_nCw/viewform?usp=header";
+
+export const INTERNSHIP_DOMAINS: InternshipDomain[] = [
+  {
+    number: "01",
+    id: "ai-ml",
+    title: "Artificial Intelligence & Machine Learning",
+    description:
+      "Design intelligent models, train predictive algorithms, and apply neural architectures to solve real-world problems.",
+    badge: "AI & ML",
+  },
+  {
+    number: "02",
+    id: "full-stack",
+    title: "Full Stack Web Development",
+    description:
+      "Build responsive modern interfaces, RESTful APIs, and scalable database-backed web applications end to end.",
+    badge: "Web Engineering",
+  },
+  {
+    number: "03",
+    id: "python",
+    title: "Python Programming",
+    description:
+      "Develop modular Python applications, automation scripts, data processing pipelines, and clean backend services.",
+    badge: "Core Python",
+  },
+  {
+    number: "04",
+    id: "java",
+    title: "Java Development",
+    description:
+      "Engineer object-oriented enterprise applications, robust backend logic, and maintainable server-side systems in Java.",
+    badge: "Enterprise Java",
+  },
+  {
+    number: "05",
+    id: "iot",
+    title: "Internet of Things (IoT)",
+    description:
+      "Connect smart sensors, microcontrollers, and cloud telemetry dashboards to build responsive connected device systems.",
+    badge: "Connected Devices",
+  },
+  {
+    number: "06",
+    id: "cybersecurity",
+    title: "Cybersecurity",
+    description:
+      "Analyze system vulnerabilities, strengthen network and application security controls, and apply defensive security practices.",
+    badge: "Security",
+  },
+  {
+    number: "07",
+    id: "data-science",
+    title: "Data Science",
+    description:
+      "Transform raw datasets into actionable insights through statistical analysis, data visualization, and exploratory modeling.",
+    badge: "Analytics",
+  },
+  {
+    number: "08",
+    id: "cloud-computing",
+    title: "Cloud Computing",
+    description:
+      "Deploy resilient cloud architectures, manage containerized workloads, and implement scalable infrastructure workflows.",
+    badge: "Cloud Infra",
+  },
+  {
+    number: "09",
+    id: "embedded-systems",
+    title: "Embedded Systems",
+    description:
+      "Program low-level firmware, interface hardware peripherals, and build reliable real-time microcontroller solutions.",
+    badge: "Hardware & Firmware",
+  },
+];

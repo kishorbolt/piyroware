@@ -1,10 +1,11 @@
 export interface StaffMember {
   id: string;
   name: string;
-  roleTitle?: string; // e.g. "CEO & FOUNDER", "DIRECTOR"
+  roleTitle?: string; // e.g. "CEO & FOUNDER", "DIRECTOR", "ASSOCIATE DIRECTOR"
   role: string;       // e.g. "Chief Executive Officer & Founder, PIYROWARE."
   designation?: string;
   image?: string;
+  imageAlt?: string;
   bio?: string;
   skills?: string[];
   linkedin?: string;
@@ -27,6 +28,7 @@ export const STAFF_MEMBERS: StaffMember[] = [
     role: "Chief Executive Officer & Founder, PIYROWARE.",
     designation: "Chief Executive Officer & Founder, PIYROWARE.",
     image: "/staff/kishor-g.webp",
+    imageAlt: "Mr. Kishor G, CEO and Founder of PIYROWARE",
     profileUrl: "/team/kishor",
   },
   {
@@ -35,6 +37,16 @@ export const STAFF_MEMBERS: StaffMember[] = [
     roleTitle: "DIRECTOR",
     role: "Director, PIYROWARE.",
     designation: "Director, PIYROWARE.",
+    imageAlt: "Mr. Mohammed Afhaan N, Director of PIYROWARE",
     profileUrl: "/team/mohammed-afhaan-n",
+  },
+  {
+    id: "madhujith-r",
+    name: "Mr. Madhujith R",
+    roleTitle: "ASSOCIATE DIRECTOR",
+    role: "Associate Director",
+    designation: "Associate Director",
+    image: "/staff/madhujith r.png",
+    imageAlt: "Mr. Madhujith R, Associate Director of PIYROWARE",
   },
 ];

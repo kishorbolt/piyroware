@@ -210,7 +210,7 @@ export default function Footer() {
                   href={WHATSAPP_CONFIG.directUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-md shadow-[#25D366]/20 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] rounded-xl text-xs font-semibold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-md shadow-[#25D366]/20 transition-all cursor-pointer"
                 >
                   <FaWhatsapp className="w-4 h-4" />
                   <span>WhatsApp Chat</span>
@@ -254,19 +254,19 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright & Back to Top */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 text-center sm:text-left">
           <div>
             &copy; {COMPANY_INFO.year} {COMPANY_INFO.name}. All rights reserved.
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
             <span className="font-mono text-[11px] text-slate-400">
               Software Development & Artificial Intelligence
             </span>
 
             <button
               onClick={scrollToTop}
-              className="p-2 rounded-lg bg-slate-900 border border-white/10 text-slate-400 hover:text-white hover:bg-slate-800 transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-2 min-h-[40px] rounded-lg bg-slate-900 border border-white/10 text-slate-400 hover:text-white hover:bg-slate-800 transition-all flex items-center gap-1.5 cursor-pointer"
               aria-label="Back to top"
             >
               <span>Top</span>

@@ -123,12 +123,12 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             {/* Perfectly Circular Logo & Brand */}
             <Link
               href={isHome ? "#hero" : "/"}
               onClick={handleLogoClick}
-              className="flex items-center gap-3 sm:gap-3.5 group cursor-pointer"
+              className="flex items-center gap-2.5 sm:gap-3.5 group cursor-pointer min-w-0"
             >
               <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-white border border-white/20 shadow-md shadow-blue-500/10 p-1 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:border-blue-400/50 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.35)] shrink-0">
                 <Image
@@ -140,11 +140,11 @@ export default function Navbar() {
                   priority
                 />
               </div>
-              <div className="flex flex-col justify-center">
+              <div className="flex flex-col justify-center min-w-0">
                 <span className="text-lg sm:text-xl font-bold tracking-wider text-white flex items-center leading-none">
                   PIYRO<span className="text-blue-500 font-extrabold">WARE</span>
                 </span>
-                <span className="text-[9px] sm:text-[10px] tracking-widest text-slate-400 uppercase font-medium mt-1 leading-none font-mono">
+                <span className="text-[8.5px] sm:text-[10px] tracking-[0.06em] sm:tracking-widest text-slate-400 uppercase font-medium mt-1 leading-none font-mono truncate">
                   Software & Artificial Intelligence
                 </span>
               </div>
@@ -203,7 +203,7 @@ export default function Navbar() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               type="button"
-              className="lg:hidden p-2 rounded-lg bg-slate-900/80 border border-white/10 text-slate-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-lg bg-slate-900/80 border border-white/10 text-slate-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 shrink-0"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
             >
@@ -241,7 +241,7 @@ export default function Navbar() {
                     key={item.name}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item)}
-                    className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-base font-medium transition-all ${
+                    className={`flex items-center justify-between py-3 px-3 min-h-[44px] rounded-lg text-base font-medium transition-all ${
                       isActive
                         ? "text-white bg-blue-600/20 border border-blue-500/30"
                         : "text-slate-200 hover:text-white hover:bg-slate-800/60 border border-transparent hover:border-white/5"

@@ -8,6 +8,7 @@ import Expertise from "@/components/Expertise";
 import SeoServices from "@/components/SeoServices";
 import Process from "@/components/Process";
 import WhyUs from "@/components/WhyUs";
+import InternshipPrograms from "@/components/InternshipPrograms";
 import CtaSection from "@/components/CtaSection";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -75,6 +76,9 @@ export default function Home() {
 
         {/* Why PIYROWARE */}
         <WhyUs />
+
+        {/* Internship Opportunities */}
+        <InternshipPrograms />
 
         {/* Contact CTA */}
         <CtaSection />
