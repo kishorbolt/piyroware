@@ -126,21 +126,21 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-[60] transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-[60] w-full max-w-full transition-all duration-300 ${
           scrolled || !isHome
             ? "bg-[#06080F]/90 backdrop-blur-xl border-b border-white/[0.08] py-3.5 shadow-2xl shadow-black/50"
-            : "bg-transparent py-5 border-b border-transparent"
+            : "bg-transparent py-4 sm:py-5 border-b border-transparent"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="flex items-center justify-between gap-2.5 sm:gap-3">
             {/* Perfectly Circular Logo & Brand */}
             <Link
               href={isHome ? "#hero" : "/"}
               onClick={handleLogoClick}
               className="flex items-center gap-2.5 sm:gap-3.5 group cursor-pointer min-w-0 flex-1 lg:flex-initial"
             >
-              <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-white border border-white/20 shadow-md shadow-blue-500/10 p-1 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:border-blue-400/50 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.35)] shrink-0">
+              <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-white border border-white/20 shadow-md shadow-blue-500/10 p-1 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:border-blue-400/50 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.35)] shrink-0">
                 <Image
                   src="/piyroware-logo-optimized.png"
                   alt="PIYROWARE Logo"
@@ -151,10 +151,10 @@ export default function Navbar() {
                 />
               </div>
               <div className="flex flex-col justify-center min-w-0">
-                <span className="text-lg sm:text-xl font-bold tracking-wider text-white flex items-center leading-none">
+                <span className="text-base sm:text-xl font-bold tracking-wider text-white flex items-center leading-none">
                   PIYRO<span className="text-blue-500 font-extrabold">WARE</span>
                 </span>
-                <span className="text-[8.5px] sm:text-[10px] tracking-[0.06em] sm:tracking-widest text-slate-400 uppercase font-medium mt-1 leading-none font-mono truncate">
+                <span className="text-[8px] sm:text-[10px] tracking-[0.04em] sm:tracking-widest text-slate-400 uppercase font-medium mt-1 leading-none font-mono truncate">
                   Software & Artificial Intelligence
                 </span>
               </div>
@@ -239,10 +239,10 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className={`fixed inset-x-0 z-[55] bg-[#06080F]/95 backdrop-blur-2xl border-b border-white/10 px-4 sm:px-6 py-6 lg:hidden shadow-2xl overflow-y-auto ${
+            className={`fixed inset-x-0 z-[55] w-full max-w-full bg-[#06080F]/95 backdrop-blur-2xl border-b border-white/10 px-4 sm:px-6 py-6 lg:hidden shadow-2xl overflow-y-auto ${
               scrolled || !isHome
-                ? "top-[73px] max-h-[calc(100vh-73px)]"
-                : "top-[84px] max-h-[calc(100vh-84px)]"
+                ? "top-[72px] max-h-[calc(100vh-72px)]"
+                : "top-[76px] sm:top-[84px] max-h-[calc(100vh-76px)] sm:max-h-[calc(100vh-84px)]"
             }`}
           >
             <div className="flex flex-col space-y-3">

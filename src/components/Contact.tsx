@@ -85,17 +85,20 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 sm:py-32 relative bg-[#06080F] border-t border-white/[0.08]">
+    <section
+      id="contact"
+      className="py-20 sm:py-28 lg:py-32 relative bg-[#06080F] border-t border-white/[0.08] overflow-hidden"
+    >
       {/* Background Subtle Glow */}
       <div
-        className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[160px] pointer-events-none"
+        className="absolute top-1/3 left-0 sm:left-1/4 w-[280px] sm:w-[500px] h-[280px] sm:h-[500px] bg-blue-600/5 rounded-full blur-[120px] sm:blur-[160px] pointer-events-none"
         aria-hidden="true"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           {/* Left Column: Direct Official Contact Information */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 space-y-6 min-w-0">
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <span className="w-6 h-[2px] bg-blue-500" />
@@ -161,44 +164,44 @@ export default function Contact() {
               </div>
 
               {/* Phone Direct */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#090E1B] border border-white/[0.08] hover:border-blue-500/30 transition-all flex items-center justify-between gap-4">
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#090E1B] border border-white/[0.08] hover:border-blue-500/30 transition-all flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4">
                 <a
                   href={COMPANY_INFO.phoneTel}
-                  className="flex items-center gap-3 text-sm sm:text-base font-semibold text-white hover:text-blue-400 transition-colors"
+                  className="flex items-center gap-3 text-sm sm:text-base font-semibold text-white hover:text-blue-400 transition-colors min-w-0"
                 >
                   <div className="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
                       Phone Call
                     </span>
-                    <span>{COMPANY_INFO.phone}</span>
+                    <span className="break-all">{COMPANY_INFO.phone}</span>
                   </div>
                 </a>
 
                 <a
                   href={COMPANY_INFO.phoneTel}
-                  className="text-xs font-mono text-blue-400 hover:text-blue-300 underline"
+                  className="text-xs font-mono text-blue-400 hover:text-blue-300 underline shrink-0"
                 >
                   Call Now
                 </a>
               </div>
 
               {/* Email Direct */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#090E1B] border border-white/[0.08] hover:border-blue-500/30 transition-all flex items-center justify-between gap-4">
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#090E1B] border border-white/[0.08] hover:border-blue-500/30 transition-all flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4">
                 <a
                   href={`mailto:${COMPANY_INFO.email}`}
-                  className="flex items-center gap-3 text-sm sm:text-base font-semibold text-white hover:text-blue-400 transition-colors truncate"
+                  className="flex items-center gap-3 text-sm sm:text-base font-semibold text-white hover:text-blue-400 transition-colors min-w-0 flex-1"
                 >
                   <div className="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
-                  <div className="truncate">
+                  <div className="min-w-0 truncate">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
                       Official Email
                     </span>
-                    <span className="truncate">{COMPANY_INFO.email}</span>
+                    <span className="truncate block">{COMPANY_INFO.email}</span>
                   </div>
                 </a>
 
@@ -226,8 +229,8 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Contact Enquiry Form */}
-          <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-[#090E1C]/90 border border-white/[0.08] p-7 sm:p-10 shadow-2xl relative">
+          <div className="lg:col-span-7 min-w-0">
+            <div className="rounded-3xl bg-[#090E1C]/90 border border-white/[0.08] p-5 sm:p-10 shadow-2xl relative">
               <div className="mb-6">
                 <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                   Contact Enquiry Form

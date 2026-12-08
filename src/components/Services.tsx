@@ -37,10 +37,13 @@ export default function Services() {
   };
 
   return (
-    <section id="services" className="py-24 sm:py-32 relative bg-[#06080F] border-t border-white/[0.06]">
+    <section
+      id="services"
+      className="py-20 sm:py-28 lg:py-32 relative bg-[#06080F] border-t border-white/[0.06] overflow-hidden"
+    >
       {/* Background Radial Glow */}
       <div
-        className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[140px] pointer-events-none"
+        className="absolute top-1/3 right-0 w-[280px] sm:w-[500px] h-[280px] sm:h-[500px] bg-blue-600/5 rounded-full blur-[120px] sm:blur-[140px] pointer-events-none"
         aria-hidden="true"
       />
 

@@ -48,14 +48,14 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[#06080F] text-[#F8FAFC] selection:bg-blue-600/30 selection:text-white">
+    <div className="relative w-full max-w-full min-h-screen bg-[#06080F] text-[#F8FAFC] selection:bg-blue-600/30 selection:text-white">
       {/* Subtle cursor follower */}
       <CustomCursor />
 
       {/* Sticky Navigation Bar */}
       <Navbar />
 
-      <main>
+      <main className="w-full max-w-full">
         {/* Hero Section */}
         <Hero />
 

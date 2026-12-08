@@ -23,7 +23,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[92vh] lg:min-h-screen flex items-center justify-center pt-28 pb-20 overflow-hidden bg-[#06080F]"
+      className="relative w-full min-h-[92vh] lg:min-h-screen flex items-center justify-center pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-hidden bg-[#06080F]"
     >
       {/* Background Image Container with Subtle Cinematic Scale */}
       <div className="absolute inset-0 z-0 overflow-hidden">
@@ -39,7 +39,8 @@ export default function Hero() {
             fill
             priority
             quality={90}
-            className="object-cover object-center brightness-[0.45] contrast-[1.1] transform"
+            sizes="100vw"
+            className="object-cover object-center brightness-[0.45] contrast-[1.1]"
           />
         </motion.div>
 
@@ -55,11 +56,11 @@ export default function Hero() {
 
         {/* Atmospheric Electric Blue & Subtle Violet Glow Accents */}
         <div
-          className="absolute top-1/3 left-1/4 w-[500px] h-[400px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none z-10"
+          className="absolute top-1/3 left-0 sm:left-1/4 w-[260px] sm:w-[500px] h-[260px] sm:h-[400px] bg-blue-600/10 rounded-full blur-[110px] sm:blur-[140px] pointer-events-none z-10"
           aria-hidden="true"
         />
         <div
-          className="absolute bottom-1/4 right-1/4 w-[400px] h-[300px] bg-violet-600/10 rounded-full blur-[130px] pointer-events-none z-10"
+          className="absolute bottom-1/4 right-0 sm:right-1/4 w-[240px] sm:w-[400px] h-[240px] sm:h-[300px] bg-violet-600/10 rounded-full blur-[100px] sm:blur-[130px] pointer-events-none z-10"
           aria-hidden="true"
         />
 
@@ -72,16 +73,16 @@ export default function Hero() {
 
       {/* Hero Editorial Content (Left-Aligned, Generous Visual Space) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-20">
-        <div className="max-w-3xl text-left">
+        <div className="max-w-3xl text-left min-w-0">
           {/* Eyebrow Badge */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/85 border border-blue-500/30 text-xs font-semibold text-blue-400 mb-6 shadow-[0_0_20px_rgba(59,130,246,0.2)] tracking-wider"
+            className="inline-flex items-center gap-2 sm:gap-2.5 max-w-full px-3 sm:px-3.5 py-1.5 rounded-full bg-slate-900/85 border border-blue-500/30 text-xs font-semibold text-blue-400 mb-5 sm:mb-6 shadow-[0_0_20px_rgba(59,130,246,0.2)] tracking-wider"
           >
-            <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-            <span className="font-mono uppercase tracking-widest text-[11px]">
+            <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse shrink-0" />
+            <span className="font-mono uppercase tracking-[0.06em] sm:tracking-widest text-[10px] sm:text-[11px] leading-snug">
               SOFTWARE DEVELOPMENT • ARTIFICIAL INTELLIGENCE
             </span>
           </motion.div>
@@ -91,7 +92,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08]"
+            className="text-[2rem] sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.12] sm:leading-[1.08] break-words"
           >
             We Build Software.{" "}
             <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-violet-400 bg-clip-text text-transparent">
@@ -104,7 +105,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.25, ease: "easeOut" }}
-            className="mt-6 text-base sm:text-lg md:text-xl text-slate-200 max-w-2xl font-normal leading-relaxed"
+            className="mt-5 sm:mt-6 text-sm sm:text-lg md:text-xl text-slate-200 max-w-2xl font-normal leading-relaxed"
           >
             PIYROWARE creates modern software and AI solutions designed to solve complex problems,
             simplify experiences, and turn ideas into meaningful digital experiences.
@@ -115,20 +116,20 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
-            className="mt-10 flex flex-wrap items-center gap-4"
+            className="mt-8 sm:mt-10 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4"
           >
             <button
               onClick={() => scrollTo("contact")}
-              className="group relative inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-[0_0_25px_rgba(59,130,246,0.4)] hover:shadow-[0_0_35px_rgba(59,130,246,0.6)] transition-all duration-300 border border-blue-400/40 text-base cursor-pointer overflow-hidden"
+              className="w-full sm:w-auto group relative inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 min-h-[48px] rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-[0_0_25px_rgba(59,130,246,0.4)] hover:shadow-[0_0_35px_rgba(59,130,246,0.6)] transition-all duration-300 border border-blue-400/40 text-sm sm:text-base cursor-pointer overflow-hidden"
             >
               <span className="relative z-10">Start a Project</span>
-              <ArrowUpRight className="w-5 h-5 relative z-10 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="w-5 h-5 relative z-10 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-0 bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 transition-transform duration-300" />
             </button>
 
             <button
               onClick={() => scrollTo("services")}
-              className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-semibold text-slate-200 hover:text-white bg-slate-900/80 hover:bg-slate-800/80 border border-white/10 hover:border-slate-600 backdrop-blur-md transition-all duration-300 text-base cursor-pointer"
+              className="w-full sm:w-auto group inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 min-h-[48px] rounded-xl font-semibold text-slate-200 hover:text-white bg-slate-900/80 hover:bg-slate-800/80 border border-white/10 hover:border-slate-600 backdrop-blur-md transition-all duration-300 text-sm sm:text-base cursor-pointer"
             >
               <span>Explore Services</span>
               <span className="text-slate-400 group-hover:text-blue-400 transition-colors">→</span>

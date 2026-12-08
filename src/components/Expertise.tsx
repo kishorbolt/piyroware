@@ -6,10 +6,13 @@ import { EXPERTISE_CAPABILITIES } from "../data/siteData";
 
 export default function Expertise() {
   return (
-    <section id="expertise" className="py-24 sm:py-32 relative bg-[#06080F] border-t border-white/[0.06]">
+    <section
+      id="expertise"
+      className="py-20 sm:py-28 lg:py-32 relative bg-[#06080F] border-t border-white/[0.06] overflow-hidden"
+    >
       {/* Background Subtle Gradient */}
       <div
-        className="absolute top-1/2 left-1/3 w-[600px] h-[400px] bg-violet-600/5 rounded-full blur-[160px] pointer-events-none"
+        className="absolute top-1/2 left-0 sm:left-1/3 w-[300px] sm:w-[600px] h-[280px] sm:h-[400px] bg-violet-600/5 rounded-full blur-[120px] sm:blur-[160px] pointer-events-none"
         aria-hidden="true"
       />
 

@@ -24,8 +24,13 @@ export default function TechCanvas() {
     if (!ctx) return;
 
     let animationFrameId: number;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    const getCanvasSize = () => ({
+      w: canvas.parentElement?.clientWidth || document.documentElement.clientWidth,
+      h: canvas.parentElement?.clientHeight || window.innerHeight,
+    });
+    let { w: width, h: height } = getCanvasSize();
+    canvas.width = width;
+    canvas.height = height;
 
     // Mouse coordinates for subtle interactive node attraction
     const mouse = {
@@ -50,8 +55,9 @@ export default function TechCanvas() {
 
     const handleResize = () => {
       if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      const size = getCanvasSize();
+      width = canvas.width = size.w;
+      height = canvas.height = size.h;
       initParticles();
     };
 
@@ -164,7 +170,7 @@ export default function TechCanvas() {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 pointer-events-none z-10 opacity-30"
+      className="absolute inset-0 w-full h-full max-w-full block pointer-events-none z-10 opacity-30"
       aria-hidden="true"
     />
   );
